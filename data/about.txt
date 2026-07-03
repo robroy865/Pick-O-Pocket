@@ -1,0 +1,45 @@
+Pic-o-Pocket
+v1.0
+A modular
+Pico handheld
+      ---
+By Ronnie
+Induku Design
+      ---
+System, music,
+screensavers
+and some games
+by Ronnie
+Induku Design
+      ---
+Games by Fanis:
+Asteroids
+Donkey Kong
+Frogger
+Galaga
+Race
+Snake
+Space Invaders
+Tetris
+      ---
+Hardware:
+Pico 2W
+128x64 OLED
+4 buttons
+Speaker
+8 Ohm 1W
+LiPo battery
+3.7v 250mAh
+TP4056 charger
+1KOhm Resistor
+10KOhm Resistor
+Transistor
+BC547
+      ---
+Case based on
+Orama Console
+by Fanis
+makerworld.com
+      ---
+License:
+CC BY-NC 4.0
