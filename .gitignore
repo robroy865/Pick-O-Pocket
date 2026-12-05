@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+data/wifi.json
+data/settings.json
+data/scores.json
