@@ -3,13 +3,10 @@
 # Call tick() from the main loop to keep readings fresh.
 # Call run(oled, buttons) to show the cached data. Press LEFT to exit.
 
-from machine import Pin, ADC
-from system.config import VBUS_SENSE_PIN, VSYS_ADC_PIN, BATTERY_CORRECTION, BATTERY_MAX, BATTERY_MIN, BATTERY_LOW_LEVELS
+from system.config import BATTERY_CORRECTION, BATTERY_MAX, BATTERY_MIN, BATTERY_LOW_LEVELS
 from system import wifi_state
+from system import charge_mode
 import time
-
-vbus_sense = Pin(VBUS_SENSE_PIN, Pin.IN)
-vsys_adc   = ADC(Pin(VSYS_ADC_PIN))
 
 UPDATE_INTERVAL_MS = 5000  # 5 seconds - this is to check the battery status every 5 seconds, which is more frequent than the original 30 seconds, to ensure more up-to-date information is available when the user checks the battery status. 
 
@@ -40,13 +37,14 @@ def check_low_level(percent):
 
 def _read():
     global _voltage, _percent, _charging, _prev_charging, _charge_event
-    raw       = vsys_adc.read_u16()
-    raw_volts = (raw / 65535) * 3.3 * 3
+    raw_volts = charge_mode.read_vsys()
 
     # debug print - useful for checking
     print(f"Volts: {raw_volts}")
 
-    new_chg   = raw_volts > 4.17
+    # Normal use is only possible on battery, except in programming mode.
+    # (This used to be a guess from the voltage, which a full battery could fool.)
+    new_chg   = charge_mode.programming
     volts     = raw_volts + BATTERY_CORRECTION
     _voltage  = round(volts, 2)
     pct       = (volts - BATTERY_MIN) / (BATTERY_MAX - BATTERY_MIN) * 100

@@ -1,7 +1,7 @@
 Pic-o-Pocket
 v1.0
 A modular
-Pico handheld
+Pico handheld  
       ---
 By Ronnie
 Induku Design

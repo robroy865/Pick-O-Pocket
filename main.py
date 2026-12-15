@@ -20,6 +20,15 @@ wifi_state.disable()
 HAS_WIFI    = wifi_state.available()
 WIFI_ACTIVE = wifi_state.is_active()
 
+# USB plugged in? Then run charge mode: nothing else starts. It only returns
+# if programming mode was chosen (hold any button for 2 seconds).
+from system import charge_mode
+charge_mode.take_switch_note()    # was USB plugged in while it was switched on?
+if charge_mode.usb_present():
+    charge_mode.run()
+else:
+    charge_mode.wifi_chip_off()   # on battery: the chip is not needed yet
+
 # Take one real battery reading now — GPIO29 (VSYS sense) is still clean
 # because WiFi is off. This seeds battery_estimate.py's anchor percent so
 # that if WiFi is later enabled (e.g. NTP boot-sync), the estimate starts
@@ -55,6 +64,9 @@ from system.config import DISPLAY_ROTATION, BUTTON_POLL_DELAY, MENU_INPUT_DELAY
 
 oled = create_display(rotation=DISPLAY_ROTATION)
 buttons = Buttons()
+
+# From here on, check in the background whether USB gets plugged in
+charge_mode.start_watch(oled)
 
 # ------------------------------
 # Apply saved settings at boot

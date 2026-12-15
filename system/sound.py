@@ -314,6 +314,28 @@ PLUG_OUT = [
     (988, 200),  # E6
 ]
 
+# -----------------------------
+# Charging sounds (see system/charge_mode.py, which repeats them)
+# High tones, because a small speaker and the ear are loudest there.
+# Minimum volumes are set in system/config.py.
+# -----------------------------
+
+# Single beep: USB was plugged in
+CHARGE_START = [
+    (2000, 200),
+]
+
+# One steady 1 second beep: battery warm, or time to unplug
+CHARGE_WARNING = [
+    (2000, 1000),
+]
+
+# 1 second siren: battery too hot, or the slide switch is on
+CHARGE_DANGER = [
+    (2000, 100),
+    (2800, 100),
+] * 5
+
 # Alarm — urgent repeating 3-tone, played as a non-blocking jingle while
 # the alarm screen flashes (see ui/clock_menu.py)
 ALARM = [

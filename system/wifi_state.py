@@ -56,9 +56,9 @@ def enable():
     if not HAS_WIFI:
         return False
     was_active = _active
+    _ever_active = True    # first, so the background check leaves the chip alone
     _get_wlan().active(True)
     _active      = True
-    _ever_active = True
     if not was_active:
         # cyw43 firmware needs a moment to fully come out of reset after
         # active(True) — issuing commands too soon (e.g. connect()) raises

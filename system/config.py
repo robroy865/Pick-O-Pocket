@@ -54,7 +54,7 @@ MENU_INPUT_DELAY = 0.15           # seconds
 # Battery Settings
 # ==============================
 
-VBUS_SENSE_PIN = 24          # High = USB connected
+VBUS_SENSE_PIN = 24          # High = USB connected (boards without WiFi only)
 VSYS_ADC_PIN = 29            # VSYS voltage via internal 3:1 divider
 BATTERY_CORRECTION = -0.40   # Voltage offset calibration (volts)
 BATTERY_MAX = 3.78           # Full charge voltage (volts)
@@ -70,3 +70,16 @@ BATTERY_LOW_LEVELS = [20, 10, 5, 2, 1]  # % thresholds that trigger a low-batter
 BATTERY_CAPACITY_MAH  = 250   # 3.7V LiPo rated capacity
 BASELINE_CURRENT_MA   = 50    # typical draw: RP2040 + OLED + idle peripherals
 WIFI_EXTRA_CURRENT_MA = 80    # additional draw while the wireless radio is on
+
+
+# ==============================
+# Charge mode (system/charge_mode.py)
+# ==============================
+
+CHARGE_WARM_C      = 40      # battery temperature (C) that gives the warning
+CHARGE_HOT_C       = 45      # battery temperature (C) that gives the danger alarm
+CHARGE_REMIND_MIN  = 45      # minutes until the warning to unplug
+CHARGE_WARN_VOLUME   = 60    # warning beep is never quieter than this (0-100)
+CHARGE_DANGER_VOLUME = 70   # danger alarm is never quieter than this (0-100)
+CHARGE_SWITCH_ON_V = 4.45    # VSYS below this on USB = the slide switch is on
+                             # (measured: 4.34 V switch on, 4.55 V or more off)

@@ -97,6 +97,27 @@ TP4056 charger
 BC547 Transistor
 
 ----------------------------------------
+Charging
+----------------------------------------
+
+1. Turn the slide switch OFF, then plug USB into the Pico.
+2. The PicoPocket starts in charge mode. It cannot be used while charging.
+   Press a button to see the battery temperature and the time.
+3. Unplug USB, then turn the switch on to use it.
+
+- WARNING: battery warm (40 C), or 45 minutes have passed.
+  A 1 second beep every 7 seconds, and the screen shows UNPLUG USB.
+- DANGER: battery too hot (45 C), or the slide switch is on.
+  A 1 second siren every other second, and the screen flashes UNPLUG NOW or
+  TURN SWITCH OFF. The switch alarm only stops when USB is unplugged AND the
+  switch is off.
+- The code can only warn, it cannot stop the charging. Never charge unattended.
+- To program it, hold any button for 2 seconds while USB is plugged in. The
+  temperature and switch alarms stay on.
+
+The limits can be changed at the end of system/config.py.
+
+----------------------------------------
 Current OLED Setup
 ----------------------------------------
 
@@ -126,6 +147,7 @@ pickopocket/
 │   ├── sound.py
 │   ├── battery_status.py
 │   ├── battery_estimate.py
+│   ├── charge_mode.py
 │   ├── status.py
 │   ├── notes.py
 │   ├── config.py
