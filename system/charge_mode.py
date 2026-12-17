@@ -400,6 +400,10 @@ def start_watch(oled):
 
 
 def _watch(timer):
+    # Never ask the radio chip anything while it is starting, that can freeze
+    # the PicoPocket. See set_radio_starting() in system/wifi_state.py.
+    if wifi_state.is_radio_starting():
+        return
     try:
         if programming:
             _watch_programming()

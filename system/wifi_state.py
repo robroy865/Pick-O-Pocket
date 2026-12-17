@@ -39,6 +39,33 @@ def battery_sense_compromised():
     return _ever_active
 
 
+# ============================================
+#  Starting the radio chip
+#  WiFi and Bluetooth share one chip. While it starts, MicroPython still lets
+#  background tasks run in between. If one of them asks the chip something, the
+#  chip is started a second time halfway through the first start, and the
+#  PicoPocket can freeze. So: whoever starts the chip sets this note first, and
+#  system/charge_mode.py skips its once-a-second check while the note is set.
+# ============================================
+_radio_starting = False
+
+
+def set_radio_starting(starting):
+    global _radio_starting
+    _radio_starting = starting
+
+
+def is_radio_starting():
+    return _radio_starting
+
+
+def mark_radio_used():
+    """Bluetooth uses the same radio chip, so system/bluetooth_link.py calls
+    this before it starts. See battery_sense_compromised() above."""
+    global _ever_active
+    _ever_active = True
+
+
 def _get_wlan():
     global _wlan
     if _wlan is None:
@@ -57,7 +84,11 @@ def enable():
         return False
     was_active = _active
     _ever_active = True    # first, so the background check leaves the chip alone
-    _get_wlan().active(True)
+    set_radio_starting(True)
+    try:
+        _get_wlan().active(True)
+    finally:
+        set_radio_starting(False)
     _active      = True
     if not was_active:
         # cyw43 firmware needs a moment to fully come out of reset after

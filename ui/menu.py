@@ -14,6 +14,7 @@ from system import settings
 MAIN_PAGES = [
     "HOME",
     "GAMES",
+    "DESKBOT",
     "CLOCK",
     "MUSIC",
     "SCREENSAVER",

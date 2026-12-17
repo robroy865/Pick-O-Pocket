@@ -10,6 +10,8 @@ from system import sound
 from system import battery_status
 from system import battery_estimate
 from system import wifi_state
+from system import bluetooth_link
+from system.config import BLUETOOTH_IDLE_OFF_MS
 from system import alarm
 from system import countdown
 from machine import ADC
@@ -90,8 +92,19 @@ def _wait_for_cooldown(oled):
     oled.fill(0)
     oled.show()
 
+def _bluetooth_idle_check():
+    # Normally sleep switches Bluetooth off first. This is for when the
+    # screensaver or sleep is set to "never", so it cannot stay on unnoticed.
+    if bluetooth_link.is_on():
+        idle_time = time.ticks_diff(time.ticks_ms(), last_input_time)
+        if idle_time > BLUETOOTH_IDLE_OFF_MS:
+            print("IDLE: Bluetooth off, no button press for 5 minutes")
+            bluetooth_link.turn_off()
+
+
 def temp_tick(oled):
     global _temp_event
+    _bluetooth_idle_check()    # here, because screensavers call temp_tick() too
     _read_temp()
     if _temp_event:
         _temp_event = False
@@ -308,6 +321,8 @@ def sleep_animation(oled):
 #   chip — it's separate silicon and keeps drawing power on its own).
 #   Not reactivated on wake; whatever screen needs it next turns it back on,
 #   same as any other cold start.
+# - Bluetooth off as well: this disconnects Deskbot. Press Connect again after
+#   waking up.
 # - CPU paused via lightsleep() between checks (real power saving — see
 #   below) rather than spinning in a tight time.sleep() poll loop
 # - wakes on: any button press (instant, via GPIO IRQ), the alarm, or the
@@ -317,6 +332,7 @@ def simple_sleep(oled, buttons):
     print("IDLE: entering sleep")
     if wifi_state.is_active():
         wifi_state.disable()
+    bluetooth_link.turn_off()
     sound.play_jing(sound.SLEEP)
     sleep_animation(oled)
     oled.sleep(True)

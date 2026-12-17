@@ -294,6 +294,12 @@ try: # this is to ensure that if the main loop ever exits (e.g. due to an error/
                 menu.open_games_menu(oled, buttons, game_items)
                 menu.draw_main(oled, page_index)
 
+            # Open Deskbot remote control (Bluetooth)
+            elif title == "DESKBOT":
+                from ui import deskbot_menu
+                deskbot_menu.run(oled, buttons)
+                menu.draw_main(oled, page_index)
+
             # Open hall of fame
             elif title == "HALL OF FAME":
                 menu.open_hall_of_fame(oled, buttons)

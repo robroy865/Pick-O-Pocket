@@ -70,6 +70,14 @@ BATTERY_LOW_LEVELS = [20, 10, 5, 2, 1]  # % thresholds that trigger a low-batter
 BATTERY_CAPACITY_MAH  = 250   # 3.7V LiPo rated capacity
 BASELINE_CURRENT_MA   = 50    # typical draw: RP2040 + OLED + idle peripherals
 WIFI_EXTRA_CURRENT_MA = 80    # additional draw while the wireless radio is on
+BLUETOOTH_EXTRA_CURRENT_MA = 30   # additional draw while Bluetooth is on (a guess)
+
+
+# ==============================
+# Bluetooth (system/bluetooth_link.py)
+# ==============================
+
+BLUETOOTH_IDLE_OFF_MS = 300000   # disconnect after 5 minutes without a button press
 
 
 # ==============================
